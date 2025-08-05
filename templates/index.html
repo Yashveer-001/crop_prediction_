@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crop Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌾 Smart Crop Predictor</h1>
+      <p>Enter the soil and weather details to predict the best crop for cultivation.</p>
+    </header>
+
+    <form method="POST" action="/predict" class="form-box">
+      <div class="input-group">
+        <label for="N">Nitrogen (N)</label>
+        <input type="number" name="N" min="0" max="140" required>
+        <small>Range: 0–140</small>
+      </div>
+
+      <div class="input-group">
+        <label for="P">Phosphorus (P)</label>
+        <input type="number" name="P" min="5" max="145" required>
+        <small>Range: 5–145</small>
+      </div>
+
+      <div class="input-group">
+        <label for="K">Potassium (K)</label>
+        <input type="number" name="K" min="5" max="205" required>
+        <small>Range: 5–205</small>
+      </div>
+
+      <div class="input-group">
+        <label for="temperature">Temperature (°C)</label>
+        <input type="number" name="temperature" min="8" max="45" step="0.1" required>
+        <small>Range: 8–45°C</small>
+      </div>
+
+      <div class="input-group">
+        <label for="humidity">Humidity (%)</label>
+        <input type="number" name="humidity" min="10" max="100" step="0.1" required>
+        <small>Range: 10–100%</small>
+      </div>
+
+      <div class="input-group">
+        <label for="ph">pH Level</label>
+        <input type="number" name="ph" min="3.5" max="9.5" step="0.1" required>
+        <small>Range: 3.5–9.5</small>
+      </div>
+
+      <div class="input-group">
+        <label for="rainfall">Rainfall (mm)</label>
+        <input type="number" name="rainfall" min="20" max="300" step="0.1" required>
+        <small>Range: 20–300 mm</small>
+      </div>
+
+      <button type="submit">Predict Crop</button>
+    </form>
+
+    {% if result %}
+      <div class="result">
+        <h2>🌱 Predicted Crop: <span>{{ result }}</span></h2>
+      </div>
+    {% endif %}
+
+    <section class="crops-section">
+      <h3>📋 Possible Crops in the Dataset</h3>
+      <ul class="crop-list">
+        <li>Rice</li>
+        <li>Maize</li>
+        <li>Jute</li>
+        <li>Cotton</li>
+        <li>Coconut</li>
+        <li>Orange</li>
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Mango</li>
+        <li>Grapes</li>
+        <li>Watermelon</li>
+        <li>Muskmelon</li>
+        <li>Papaya</li>
+        <li>Pomegranate</li>
+        <li>Lentil</li>
+        <li>Blackgram</li>
+        <li>Mungbean</li>
+        <li>Kidneybeans</li>
+        <li>Chickpea</li>
+        <li>Coffee</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
